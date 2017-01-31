@@ -6,25 +6,39 @@ Aujourd'hui débute notre premier projet Angular 2. Nous allons développer une 
 
 Tout d'abord nous devons installer les prérequis
 
-- Installer NodeJS, la version LTS
+- Installer NodeJS, la version LTS (dernière version : 6.9.4)
 
 Pour vérifier si node est bien installé sur votre ordinateur vous pouvez taper
 `node -v`
 
 - Le gestionnaire de paquets NPM installé par défaut avec NodeJS
-Pour vérifier si node est bien installé sur votre ordinateur vous pouvez taper
+Pour vérifier si npm est bien installé sur votre ordinateur vous pouvez taper
 `npm -v`
 
 Chacun ses goûts, chacun son IDE donc vous pouvez très bien suivre ce tutoriel avec vos préférences.
 
 # Pourquoi utiliser Angular 2 ?
 
+Angular, dans sa première version, a été créé par Misko HEVERY. Il travaillait sur un gros projet pour Google avec beaucoup de front-end. Il a alors vu apparaitre les limites d'un code non structuré :
+- Manque de lisibilité
+- Manque de réutilisabilité
+- Manque d'extensibilité
+- Manque de testabilité
+- ...
+
+Il a alors décidé de créer son framework JavaScript. Lors de la refactorisation de son application pour Google avec son framework, cette dernière était passé de 17 000 lignes de code à 1 500. C'est une énorme différence.
+
+Angular permet de faciliter la création d'application ou sites en SPA (Single Page Application). Vous pouvez grâce à Angular créer des SPAs comme Plex, OneCloud, Google Drive, ... 
+
+Il permet une navigation très fluide et rapide au sein du site via un système de routage, et de gestion des pages directement côté client. De plus, Angular nous permettra de développer plus rapidement et d'obtenir un code propre, maintenable et lisible. 
+
 ## Dans quel contexte utiliser Angular 2 ?
 
-Angular 2 permet de créer ce que l'on appelle des SPAs.
+Contrairement à jQuery ou encore React, Angular est un framework (cadre de travail). Il est basé sur le concept MVC (Model View Controller) mais on le nomme aussi MVW (Model View Whatever).  
 
-...
-...
+Angular est exclusivement un framework de développement côté client. Il vous permettra de créer des composants (directives avec un template), des directives, ...
+
+Angular s'utilise donc pour créer des application plutôt SPA côté client.
 
 ## Quelles sont les différences avec Angular 1.5 ?
 
