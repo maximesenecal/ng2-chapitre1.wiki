@@ -42,7 +42,9 @@ Angular s'utilise donc pour créer des application plutôt SPA côté client.
 
 ## Quelles sont les différences avec Angular 1.5 ?
 
-Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants.
+Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants. 
+
+La plus grosse différence entre la version 1 et la 2 est le changement de logique. Dans sa version 1 Angular utilisait JavaScript. Dans la 2, nous découvrons TypeScript.
 
 
 ## Qu'est-ce que le Typescript ?
