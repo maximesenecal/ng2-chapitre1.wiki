@@ -28,9 +28,9 @@ Angular, dans sa première version, a été créé par Misko HEVERY. Il travaill
 
 Il a alors décidé de créer son framework JavaScript. Lors de la refactorisation de son application pour Google avec son framework, cette dernière était passé de 17 000 lignes de code à 1 500. C'est une énorme différence.
 
-Angular permet de faciliter la création d'application ou sites en SPA (Single Page Application). Vous pouvez grâce à Angular créer des SPAs comme Plex, OneCloud, Google Drive, ... 
+Angular permet de faciliter la création d'application ou sites en SPA (Single Page Application). Vous pouvez grâce à Angular créer des SPAs comme Plex, OneCloud, Google Drive, ...
 
-Il permet une navigation très fluide et rapide au sein du site via un système de routage, et de gestion des pages directement côté client. De plus, Angular nous permettra de développer plus rapidement et d'obtenir un code propre, maintenable et lisible. 
+Il permet une navigation très fluide et rapide au sein du site via un système de routage, et de gestion des pages directement côté client. De plus, Angular nous permettra de développer plus rapidement et d'obtenir un code propre, maintenable et lisible.
 
 ## Dans quel contexte utiliser Angular 2 ?
 
@@ -42,17 +42,16 @@ Angular s'utilise donc pour créer des application plutôt SPA côté client.
 
 ## Quelles sont les différences avec Angular 1.5 ?
 
-Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants. 
+Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants.
 
 La plus grosse différence entre la version 1 et la 2 est le changement de logique. Dans sa version 1 Angular utilisait JavaScript. Dans la 2, nous découvrons TypeScript.
 
-
 ## Qu'est-ce que le Typescript ?
 
-Nous utilisons désormais Typescript afin de générer des fichiers Javascript propre et conforme à ES6.
+Nous utilisons désormais Typescript afin de générer des fichiers Javascript propre et conforme à la norme ES6.
+TypeScript est Open Source et développé par Microsoft en 2012.
 
-...
-...
+Il permet notamment l'ajout de types statiques, apporte une programmation orientée objet notamment avec les classes, interfaces et même d'héritage.
 
 # Installation de notre projet avec Angular CLI
 
@@ -82,7 +81,7 @@ Félicitation, vous avez réussi la première étape, vous pouvez être fier de 
 
 # Architecture de l'Application
 
-Maintenant que tout est en ordre, on va découvrir ensemble l'archtecture de notre dossier et éclarcir tout ça.
+Maintenant que tout est en ordre, on va découvrir ensemble l'architecture de notre dossier et éclarcir tout ça.
 
 - **e2e**
 - **node_modules** : dossier qui contient toutes les librairies utilisées par votre application Angular 2 (souvent installées via npm)
@@ -122,11 +121,12 @@ Ce qui nous intéresse dans ce fichier c'est le sélecteur
 **Allons explorer le fichier `app.component.ts`**
 
 Vous pouvez voir la définition du composant principal avec le sélecteur associé.
-NB : Si vous changer le nom du sélecteur `app-root` votre page HTML ne trouvera pas le composant associé.
+
+*NB : Si vous changer le nom du sélecteur `app-root` votre page HTML ne trouvera pas le composant associé.*
 
 **Allons explorer app.component.html**
 
-Dès à présent, vous pouvez arrêter votre serveur avec la commande Cmd+V
+Dès à présent, vous pouvez arrêter votre serveur avec la commande `Cmd+V`
 
 ## Créer notre premier composant
 
@@ -196,35 +196,46 @@ this.todoDataService.addTodo(this.newTodo);
 
 # Template et gestion des événements
 
-Next, nous allons modifier le template correspondant au composant.
-L'objectif est d'afficher une liste de notre tableau de todos puis, de pouvoir intéragir avec chaque todo.
+Next, nous allons modifier le template (la vue) correspondant au composant.
+L'objectif est d'afficher une liste de notre tableau de **todos** puis, de pouvoir intéragir avec chaque **todo**.
 
-Nous allons donc mettre en place une gestion des événements avec l'utilisateur.
+Nous allons donc mettre en place une **gestion des événements** avec l'utilisateur.
 
-C'est parti...
-
-Nous allons créé un champ de saisie `input` et y intégrer une liaison bi-directionnelle pour modifier une donnée instantanément sur notre template.
+Nous allons créé un champ de saisie `input` et y intégrer une **liaison bi-directionnelle** pour modifier une donnée instantanément sur notre template.
 
 ## Two-way data binding
 
-(Template -> Component puis Component -> Template)
+Nous souhaitons maintenant utiliser le texte écrit dans notre champs de saisie pour créer un lien avec notre composant.
 
-Explication sur le Two-way Data binding avec la directive **ngModel**
+C'est ainsi que naquit **ngModel**.
 
-`<input [(ngModel)]="name" >`
+Voici un exemple d'utilisation de **ngModel** pour créer une liaison bi-directionnelle :
 
-What this is doing behind the scenes is equivalent to:
+```
+<input [(ngModel)]="newTodo.name" >
+```
 
-`<input [ngModel]="name" (ngModelChange)="name=$event">`
+Nous créons donc un lien avec l'objet indiqué du composant lié à notre vue.
 
-*NB : Attention, d'après la documentation officielle, il faut vérifier que `FormsModule` soit bien importé dans le module principal.*
+*NB : Attention, d'après la documentation officielle, il faut vérifier que `FormsModule` soit bien importé, dans le module principal par exemple.*
 
 ## Gestion d'un événement
 
 Nous allons maintenant détecter l'intéraction avec un utilisateur soit via le clavier `keyup.enter` ou simplement `click`
 
 Exemple :
-`<input placeholder="Nouveau todo ?" [(ngModel)]="newTodo.title" (keyup.enter)="addTodo()">`
+```
+<input placeholder="Nouveau todo ?" [(ngModel)]="newTodo.title" (keyup.enter)="addTodo()">
+```
 
 
 ### Utilisation de ngFor
+
+Maintenant il faut pouvoir lister les différents **todo** au sein de notre vue. Pour cela, nous allons utiliser une boucle afin d'afficher dynamiquement et simplement chaque **todo** contenu dans notre tableau de **todos**.
+Nous allons utiliser la **directive structurelle ngFor**
+
+```
+<li *ngFor="let todo of todos">
+```
+
+*NB : Attention, todos fait appel à la méthode défini dans votre composant `get todos()`*
