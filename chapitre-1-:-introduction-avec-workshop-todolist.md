@@ -19,7 +19,7 @@ Chacun ses goûts, chacun son IDE donc vous pouvez très bien suivre ce tutoriel
 
 # Pourquoi utiliser Angular 2 ?
 
-Angular, dans sa première version, a été créé par Misko HEVERY. Il travaillait sur un gros projet pour Google avec beaucoup de front-end. Il a alors vu apparaitre les limites d'un code non structuré :
+Un peu d'histoire, AngularJS, dans sa première version, a été créé par Misko HEVERY. Il travaillait sur un gros projet pour Google avec beaucoup de front-end. Il a alors vu apparaitre les limites d'un code non structuré :
 - Manque de lisibilité
 - Manque de réutilisabilité
 - Manque d'extensibilité
@@ -36,15 +36,13 @@ Il permet une navigation très fluide et rapide au sein du site via un système 
 
 Contrairement à jQuery ou encore React, Angular est un framework (cadre de travail). Il est basé sur le concept MVC (Model View Controller) mais on le nomme aussi MVW (Model View Whatever).  
 
-Angular est exclusivement un framework de développement côté client. Il vous permettra de créer des composants (directives avec un template), des directives, ...
-
-Angular s'utilise donc pour créer des application plutôt SPA côté client.
+Angular est un framework de développement côté client.
 
 ## Quelles sont les différences avec Angular 1.5 ?
 
 Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants.
 
-La plus grosse différence entre la version 1 et la 2 est le changement de logique. Dans sa version 1 Angular utilisait JavaScript. Dans la 2, nous découvrons TypeScript.
+A DEVELOPPER
 
 ## Qu'est-ce que le Typescript ?
 
@@ -55,19 +53,22 @@ Il permet notamment l'ajout de types statiques, apporte une programmation orient
 
 # Installation de notre projet avec Angular CLI
 
-Angular CLI (Command Line Interface), permet de lancer le serveur et de générer automatiquement un squelette d'application.
+**Angular CLI** (Command Line Interface), permet de lancer le serveur et de générer automatiquement un squelette d'application.
 
 Nous devons installer Angular CLI de manière global sur notre ordinateur pour pouvoir le réutiliser ensuite.
-`npm install -g angular-cli`
+```
+npm install -g angular-cli
+```
 
 *Si vous êtes sous Ubuntu, n'hésitez pas à utiliser la commande `sudo` si vous obtenez des erreurs de permissions*
 
-Une fois l'installation terminée (celle-ci peut durer plusieurs minutes), vous pouvez créer un dossier de destination spécifique pour suivre ce workshop.
-`sudo mkdir workshop-angular2` puis `cd workshop-angular2`
+On utilise donc notre nouvel commande ng pour créer notre projet qui va créer un dossier spécifique.
 
-On utilise donc notre nouvel commande ng pour créer notre projet.
+```
+ng new workshop-todo
+```
 
-`ng new workshop-todo`
+*NB : L'installation peut durer plusieurs minutes*
 
 Nous pouvons voir le squelette de l'application Angular 2 créée, vous pouvez donc ensuite accéder à ce projet.
 
@@ -75,7 +76,9 @@ Nous pouvons voir le squelette de l'application Angular 2 créée, vous pouvez d
 
 Vous pouvez effectuer un test et voir si votre application squelette fonctionne correctement.
 
-`ng serve`
+```
+ng serve
+```
 
 Félicitation, vous avez réussi la première étape, vous pouvez être fier de vous.
 
@@ -83,7 +86,7 @@ Félicitation, vous avez réussi la première étape, vous pouvez être fier de 
 
 Maintenant que tout est en ordre, on va découvrir ensemble l'architecture de notre dossier et éclarcir tout ça.
 
-- **e2e**
+- **e2e** : "end to end" dossier de tests
 - **node_modules** : dossier qui contient toutes les librairies utilisées par votre application Angular 2 (souvent installées via npm)
 - **src** c'est votre dossier source dans lequel nous allons travailler, nous allons y revenir plus en détail par la suite
 - **README.md** fichier de description de votre projet
@@ -98,12 +101,27 @@ Maintenant que tout est en ordre, on va découvrir ensemble l'architecture de no
 
 On va créé notre modèle Todo afin de définir ses attributs
 
-`ng generate class Todo` qui va générer une classe Todo.
+Avant tout commande avec **angular-cli**, nous vous conseillons d'arrêter votre serveur avec la commande `Cmd+C`
+```
+ng generate class Todo
+```
+qui va générer une classe Todo.
+
 Nous pouvons ensuite lui affecter les attributs suivants
 
 - id
 - title
 - complete
+
+```
+export class Todo {
+	id: number;
+	title: string = '';
+	complete: boolean = false;
+}
+```
+
+Vous pouvez voir que les attributs sont typés (TypeScript oblige). Par défaut nous avons définit `complete` à `false`.
 
 Nous devons importer ensuite notre modèle dans un nouveau composant.
 
@@ -122,65 +140,129 @@ Ce qui nous intéresse dans ce fichier c'est le sélecteur
 
 Vous pouvez voir la définition du composant principal avec le sélecteur associé.
 
-*NB : Si vous changer le nom du sélecteur `app-root` votre page HTML ne trouvera pas le composant associé.*
+*NB : Si vous changer le nom du sélecteur `app-root` votre page HTML ne trouvera pas le composant associé !*
 
 **Allons explorer app.component.html**
 
-Dès à présent, vous pouvez arrêter votre serveur avec la commande `Cmd+V`
+Il s'agit de la vue liée au composant `app.component.ts`. Elle assigne l'attribut / variable `title` à cette vue. Nous pouvons appeler cette variable dans notre vue avec la syntaxe suivante :
+
+```
+{{title}}
+```
+
+N'hésitez pas à modifier l'attribut `title` de votre composant, vous verrez que **si vous serveur est lancée**, toute modification en direct sera visible grâce au système de **live reload** de **angular-cli** !
+
+Dès à présent, vous pouvez arrêter votre serveur avec la commande `Cmd+C`
 
 ## Créer notre premier composant
 
 Nous allons créer notre composant avec Angular CLI
-`ng generate component todo` ou alors `ng g c todo` si vous êtes un fénéant.
 
-Cette ligne de commande vous permet de générer 4 fichiers :
-- todo.component.ts
-- todo.component.spec.ts
-- todo.component.html
-- todo.component.css
+```
+ng generate component todo
+```
 
-**`app.component.ts`**
+ou alors `ng g c todo` si vous êtes un fénéant.
+
+Cette ligne de commande vous permet de générer 4 fichiers et de mettre à jour le module principal :
+```
+installing component
+  create src/app/todo/todo.component.css
+  create src/app/todo/todo.component.html
+  create src/app/todo/todo.component.spec.ts
+  create src/app/todo/todo.component.ts
+  update src/app/app.module.ts
+```
+
+**Allons dans notre nouveau composant `todo.component.ts`**
 
 Nous allons maintenant faire en sorte que notre composant s'affiche sur notre écran.
 
 Nous devons donc créer un sélecteur pour notre composant, par exemple :
 `app-todo`
 
-Ensuite nous devons importer notre composant dans notre module et déclarer ce composant dans la propriété **bootstrap** de notre **@NgModule**
+Nous pouvons voir que notre composant a été importé dans notre module `app.module.ts`.
+
+????
+Déclarer ce composant dans la propriété **bootstrap** de notre décorateur **@NgModule**.
+????
 
 ### Fonctionnalités du composant
 
-Nous allons créer un squelette de fonctions de type CRUD dans notre composant :
+Nous devons importer notre modèle dans le composant :
 
-- addTodo()
-- completeTodo(todo)
+```
+import { Todo } from './todo.ts';
+```
+
+Nous allons maintenant créer un squelette de fonctions de type CRUD dans notre composant :
+
+- addTodo(todo)
 - updateTodo(todo)
 - deleteTodo(todo)
 - getTodos()
 
-Une fois ces fonctions définies, nous allons appeler le service correspondant à ces méthodes.
+Une fois ces fonctions définies, nous allons **appeler le service correspondant** pour chaque méthode.
 
-En effet, il existe une règle d'or avec Angular 2, d'après la documentation officielle, **les liaisons de données se font uniquement avec les services**.
+En effet, il existe une règle d'or avec Angular2, d'après la documentation officielle, **les liaisons de données se font uniquement avec les services**.
 
 # Création d'un service
 
 Grâce à angular-cli vous pouvez ajouter facilement un nouveau service grâce à la commande suivante :
-`ng generate service Todo`
+```
+ng generate service Todo
+```
 
 Vous avez maintenant les fichiers suivants qui sont générés :
-- todo.service.spec.ts
-- todo.service.ts
+```
+installing service
+  create src/app/todo.service.spec.ts
+  create src/app/todo.service.ts
+  WARNING Service is generated but not provided, it must be provided to be used
+```
+
+Comme vous pouvez le lire, nous devons **fournir** le service afin de pouvoir l'utiliser.
 
 ## Définition des méthodes dans notre service
 
-Nous pouvons dès à présent coder nos méthodes pour jouer avec notre liste de todos.
+Nous pouvons dès à présent coder nos méthodes pour jouer avec notre liste de **todos**.
 
-*NB : N'ayant pas de chapitre d'API ou de connexions avec une base de données, nous vous conseillons d'utiliser un tableau de todos comme propriété de votre Service.*
+*NB : N'ayant pas d'API ou de base de données locales, nous allons utiliser un tableau de todos comme propriété de notre Service.*
 
 Exemple dans **todo.service.ts**
-`todos: Todo[] = []`
 
-*NB : N'hésitez pas à utiliser des méthodes tel que splice, filter, ou push pour intéragir avec votre tableau de todos*
+```
+todos: Todo[] = []
+```
+
+*NB : N'oubliez pas d'importer le modèle.*
+
+Nous allons à présent créé nos méthodes de services.
+N'oubliez pas de les typer comme le veut TypeScript.
+
+```
+addTodo(todo: Todo): TodoService {  }
+```
+
+```
+updateTodoById(id: number, values: Object = {} ): TodoService {  }
+```
+
+Pour cette méthode, nous allons utiliser la méthode [Object.assign()](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/assign) qui permet de copier les valeurs correspondantes d'un objet sur un autre objet cible.
+
+Exemple :
+```
+updateTodoById(id: number, values: Object = {}): Todo {
+  let todo = this.getTodoById(id);
+  if (!todo) {
+    return null;
+  }
+  Object.assign(todo, values);
+  return todo;
+}
+```
+
+*NB : N'oubliez pas d'importer le modèle et n'hésitez pas à utiliser des méthodes tel que splice, filter, ou push pour intéragir avec votre tableau de todos*
 
 Bien suivre l'avancement sur notre live.
 
