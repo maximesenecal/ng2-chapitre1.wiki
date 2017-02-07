@@ -195,16 +195,28 @@ Nous devons importer notre modèle dans le composant :
 import { Todo } from './todo.ts';
 ```
 
-Nous allons maintenant créer un squelette de fonctions de type CRUD dans notre composant :
+Nous allons créer une variable dans notre composant qui permettra de faire une liaison bi-directionnelle entre ce composant et la vue associée.
+```
+newTodo: Todo = new Todo();
+```
+Nous utiliserons cette variable en paramètre pour certaines méthodes telle que `addTodo()`.
 
-- addTodo(todo)
-- updateTodo(todo)
-- deleteTodo(todo)
+Nous allons maintenant créer un squelette de fonctions de type CRUD dans notre composant :
+- addTodo(this.newTodo)
+- updateTodo(id, Object)
+- deleteTodo(id)
+- getTodoById(id)
 - getTodos()
 
 Une fois ces fonctions définies, nous allons **appeler le service correspondant** pour chaque méthode.
 
 En effet, il existe une règle d'or avec Angular2, d'après la documentation officielle, **les liaisons de données se font uniquement avec les services**.
+
+Vous allez aussi voir qu'une fonction par défaut est présente, il s'agit de **ngOnInit()**, c'est une bonne pratique Angular2 de la laisser par défaut et de vérifier son implémentation dans notre classe.
+
+```
+export class TodoComponent implements OnInit { ... }
+```
 
 # Création d'un service
 
@@ -221,7 +233,7 @@ installing service
   WARNING Service is generated but not provided, it must be provided to be used
 ```
 
-Comme vous pouvez le lire, nous devons **fournir** le service afin de pouvoir l'utiliser.
+Comme vous pouvez le lire, nous devons **fournir** le service afin de pouvoir l'utiliser, nous allons le faire plus tard.
 
 ## Définition des méthodes dans notre service
 
@@ -248,7 +260,9 @@ addTodo(todo: Todo): TodoService {  }
 updateTodoById(id: number, values: Object = {} ): TodoService {  }
 ```
 
-Pour cette méthode, nous allons utiliser la méthode [Object.assign()](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/assign) qui permet de copier les valeurs correspondantes d'un objet sur un autre objet cible.
+Pour cette méthode `updateTodoById()`, nous souhaitons simuler une requète API de type [PATCH](http://stackoverflow.com/questions/24241893/rest-api-patch-or-put#answer-24241955) (remplacement partiel), et non PUT (remplacement complet).
+
+Dans cette fonction nous nous donc allons utiliser la méthode [Object.assign()](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/assign) qui permet de copier les valeurs correspondantes d'un objet sur un autre objet cible.
 
 Exemple :
 ```
@@ -262,39 +276,61 @@ updateTodoById(id: number, values: Object = {}): Todo {
 }
 ```
 
-*NB : N'oubliez pas d'importer le modèle et n'hésitez pas à utiliser des méthodes tel que splice, filter, ou push pour intéragir avec votre tableau de todos*
+N'oubliez pas d'importer le modèle et n'hésitez pas à utiliser des méthodes tel que [splice](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Array/splice), [filter](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Array/filter) pour le `getTodoById()`, ou [push](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Array/push) pour intéragir avec votre tableau de **todos**.
 
 Bien suivre l'avancement sur notre live.
 
+*NB : N'oubliez pas d'utiliser `return this` pour retourner le service associé quand c'est nécessaire*
+
 ## Injecter le service dans le composant
 
-Pour pouvoir utiliser le service désiré, vous devez avant tout l'importer, puis l'injecter dans le provider et enfin l'injecter dans le constructeur de votre composant cible.
+Pour pouvoir utiliser notre service, vous devez avant tout l'importer dans votre composant, puis l'injecter dans le provider de votre décorateur `@Componant` et enfin l'injecter dans le constructeur de votre composant cible.
+
+```
+import { TodoDataService } from './todo-data.service';
+```
+
+```
+providers: [TodoDataService]
+```
+
+```
+constructor(private todoDataService: TodoDataService) { }
+```
 
 ## Utiliser les services dans les méthodes de notre composant
+
+Nous allons à présent utiliser notre service dans notre constructeur de telle manière pour les méthodes correspondantes :
 
 ```
 this.todoDataService.addTodo(this.newTodo);
 ```
 
+*NB: Pensez bien à réinitialiser la variable `newTodo` après l'ajout de celui au tableau avec `addTodo()`, cela sera utile plus tard avec la liaison bi-directionnelle !*
+
 # Template et gestion des événements
 
-Next, nous allons modifier le template (la vue) correspondant au composant.
+À présent, nous allons modifier le template (la vue) correspondant au composant.
 L'objectif est d'afficher une liste de notre tableau de **todos** puis, de pouvoir intéragir avec chaque **todo**.
 
 Nous allons donc mettre en place une **gestion des événements** avec l'utilisateur.
 
 Nous allons créé un champ de saisie `input` et y intégrer une **liaison bi-directionnelle** pour modifier une donnée instantanément sur notre template.
 
+```
+<input placeholder="Que voulez-vous faire prochainement ?">
+```
+
 ## Two-way data binding
 
-Nous souhaitons maintenant utiliser le texte écrit dans notre champs de saisie pour créer un lien avec notre composant.
+Nous allons donc utiliser le texte écrit dans notre champs de saisie pour créer un lien avec notre composant.
 
 C'est ainsi que naquit **ngModel**.
 
 Voici un exemple d'utilisation de **ngModel** pour créer une liaison bi-directionnelle :
 
 ```
-<input [(ngModel)]="newTodo.name" >
+<input [(ngModel)]="newTodo.title" >
 ```
 
 Nous créons donc un lien avec l'objet indiqué du composant lié à notre vue.
@@ -310,14 +346,20 @@ Exemple :
 <input placeholder="Nouveau todo ?" [(ngModel)]="newTodo.title" (keyup.enter)="addTodo()">
 ```
 
-
-### Utilisation de ngFor
+### Utilisation de directives structurelles (ngFor ngIf)
 
 Maintenant il faut pouvoir lister les différents **todo** au sein de notre vue. Pour cela, nous allons utiliser une boucle afin d'afficher dynamiquement et simplement chaque **todo** contenu dans notre tableau de **todos**.
-Nous allons utiliser la **directive structurelle ngFor**
+
+Avant cela, afin d'éviter toute erreur, nous allons vérifier la taille du tableau **todos** avec la **directive structurelle ngIf**.
+
+Ensuite nous allons utiliser la **directive structurelle ngFor** pour chaque ligne.
 
 ```
 <li *ngFor="let todo of todos">
+  <label>{{ todo.title }}</label>
+</li>
 ```
 
 *NB : Attention, todos fait appel à la méthode défini dans votre composant `get todos()`*
+
+Vous pouvez dès à présent lancer votre serveur pour avoir un premier aperçu.
