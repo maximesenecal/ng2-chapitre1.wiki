@@ -192,7 +192,7 @@ Déclarer ce composant dans la propriété **bootstrap** de notre décorateur **
 Nous devons importer notre modèle dans le composant :
 
 ```
-import { Todo } from './todo.ts';
+import { Todo } from '../todo';
 ```
 
 Nous allons créer une variable dans notre composant qui permettra de faire une liaison bi-directionnelle entre ce composant et la vue associée.
@@ -202,11 +202,12 @@ newTodo: Todo = new Todo();
 Nous utiliserons cette variable en paramètre pour certaines méthodes telle que `addTodo()`.
 
 Nous allons maintenant créer un squelette de fonctions de type CRUD dans notre composant :
-- addTodo(this.newTodo)
-- updateTodo(id, Object)
-- deleteTodo(id)
-- getTodoById(id)
-- getTodos()
+- addTodo(){}
+- updateTodo(todo: Todo){}
+- deleteTodo(todo: Todo){}
+- getTodoById(id: number){}
+- get Todos(){}
+
 
 Une fois ces fonctions définies, nous allons **appeler le service correspondant** pour chaque méthode.
 
@@ -253,11 +254,15 @@ Nous allons à présent créé nos méthodes de services.
 N'oubliez pas de les typer comme le veut TypeScript.
 
 ```
-addTodo(todo: Todo): TodoService {  }
-```
+addTodo(todo: Todo): TodoService{ }
 
-```
-updateTodoById(id: number, values: Object = {} ): TodoService {  }
+deleteTodoById(id: number): TodoService { }
+
+updateTodoById(id: number, values: Object = {}): Todo {}
+
+getTodoById(id: number): Todo { }
+
+getTodos(): Todo[] { }
 ```
 
 Pour cette méthode `updateTodoById()`, nous souhaitons simuler une requète API de type [PATCH](http://stackoverflow.com/questions/24241893/rest-api-patch-or-put#answer-24241955) (remplacement partiel), et non PUT (remplacement complet).
@@ -287,15 +292,15 @@ Bien suivre l'avancement sur notre live.
 Pour pouvoir utiliser notre service, vous devez avant tout l'importer dans votre composant, puis l'injecter dans le provider de votre décorateur `@Componant` et enfin l'injecter dans le constructeur de votre composant cible.
 
 ```
-import { TodoDataService } from './todo-data.service';
+import { TodoService } from './todo.service';
 ```
 
 ```
-providers: [TodoDataService]
+providers: [TodoService]
 ```
 
 ```
-constructor(private todoDataService: TodoDataService) { }
+constructor(private todoService: TodoService) { }
 ```
 
 ## Utiliser les services dans les méthodes de notre composant
@@ -303,7 +308,7 @@ constructor(private todoDataService: TodoDataService) { }
 Nous allons à présent utiliser notre service dans notre constructeur de telle manière pour les méthodes correspondantes :
 
 ```
-this.todoDataService.addTodo(this.newTodo);
+this.todoService.addTodo(this.newTodo);
 ```
 
 *NB: Pensez bien à réinitialiser la variable `newTodo` après l'ajout de celui au tableau avec `addTodo()`, cela sera utile plus tard avec la liaison bi-directionnelle !*
