@@ -40,9 +40,10 @@ Angular est un framework de développement côté client.
 
 ## Quelles sont les différences avec Angular 1.5 ?
 
-Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants.
+- Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants et aux directives.
+- Les injections de dépendances. Afin de maintenir le code et le principe DRY (Do not Repeat Yourself) l'injection de dépendance une vrai souplesse entre nos composant
+- EcmaScript 6 : bienvenue à la programmation orientée objets grâce au mots clé `class`, `extends`, `implements` et `super`
 
-A DEVELOPPER
 
 ## Qu'est-ce que le Typescript ?
 
