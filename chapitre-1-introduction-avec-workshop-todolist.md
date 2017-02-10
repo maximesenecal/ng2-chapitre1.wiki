@@ -1,6 +1,6 @@
 Bonjour à tous,
 
-Aujourd'hui débute notre premier projet Angular 2. Nous allons développer une application Angular 2
+Aujourd'hui débute notre premier projet Angular2. Nous allons développer une application Angular2
 
 # Pré-requis
 
@@ -17,7 +17,7 @@ Pour vérifier si npm est bien installé sur votre ordinateur vous pouvez taper
 
 Chacun ses goûts, chacun son IDE donc vous pouvez très bien suivre ce tutoriel avec vos préférences.
 
-# Pourquoi utiliser Angular 2 ?
+# Un peu d'histoire
 
 Un peu d'histoire, AngularJS, dans sa première version, a été créé par Misko HEVERY. Il travaillait sur un gros projet pour Google avec beaucoup de front-end. Il a alors vu apparaitre les limites d'un code non structuré :
 - Manque de lisibilité
@@ -28,21 +28,17 @@ Un peu d'histoire, AngularJS, dans sa première version, a été créé par Misk
 
 Il a alors décidé de créer son framework JavaScript. Lors de la refactorisation de son application pour Google avec son framework, cette dernière était passé de 17 000 lignes de code à 1 500. C'est une énorme différence.
 
-Angular permet de faciliter la création d'application ou sites en SPA (Single Page Application). Vous pouvez grâce à Angular créer des SPAs comme Plex, OneCloud, Google Drive, ...
+## Dans quel contexte utiliser Angular2 ?
 
-Il permet une navigation très fluide et rapide au sein du site via un système de routage, et de gestion des pages directement côté client. De plus, Angular nous permettra de développer plus rapidement et d'obtenir un code propre, maintenable et lisible.
+Angular permet de faciliter la création d'application dites SPA (Single Page Application).
 
-## Dans quel contexte utiliser Angular 2 ?
+Il permet une navigation très fluide et rapide au sein du site via un système de routage, et de gestion des pages directement côté client.
 
-Contrairement à jQuery ou encore React, Angular est un framework (cadre de travail). Il est basé sur le concept MVC (Model View Controller) mais on le nomme aussi MVW (Model View Whatever).  
-
-Angular est un framework de développement côté client.
+Angular nous permettra de développer plus rapidement et d'obtenir un code propre, maintenable et lisible.
 
 ## Quelles sont les différences avec Angular 1.5 ?
 
-Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants.
-
-A DEVELOPPER
+Angular 1.5 était basé sur le scope, adieu le scope dans Angular2 et bienvenue aux composants.
 
 ## Qu'est-ce que le Typescript ?
 
@@ -70,7 +66,7 @@ ng new workshop-todo
 
 *NB : L'installation peut durer plusieurs minutes*
 
-Nous pouvons voir le squelette de l'application Angular 2 créée, vous pouvez donc ensuite accéder à ce projet.
+Nous pouvons voir le squelette de l'application Angular2 créée, vous pouvez donc ensuite accéder à ce projet.
 
 # Lancement du serveur
 
@@ -87,7 +83,7 @@ Félicitation, vous avez réussi la première étape, vous pouvez être fier de 
 Maintenant que tout est en ordre, on va découvrir ensemble l'architecture de notre dossier et éclarcir tout ça.
 
 - **e2e** : "end to end" dossier de tests
-- **node_modules** : dossier qui contient toutes les librairies utilisées par votre application Angular 2 (souvent installées via npm)
+- **node_modules** : dossier qui contient toutes les librairies utilisées par votre application Angular2 (souvent installées via npm)
 - **src** c'est votre dossier source dans lequel nous allons travailler, nous allons y revenir plus en détail par la suite
 - **README.md** fichier de description de votre projet
 - **angular-cli.json**
@@ -201,11 +197,8 @@ newTodo: Todo = new Todo();
 ```
 Nous utiliserons cette variable en paramètre pour certaines méthodes telle que `addTodo()`.
 
-Nous allons maintenant créer un squelette de fonctions de type CRUD dans notre composant :
+Nous allons maintenant créer une première fonction de type CRUD pour ajouter un nouveau **todo** ainsi qu'une fonction pour récupérer l'ensemble de nos **todos**.
 - addTodo(this.newTodo)
-- updateTodo(id, Object)
-- deleteTodo(id)
-- getTodoById(id)
 - getTodos()
 
 Une fois ces fonctions définies, nous allons **appeler le service correspondant** pour chaque méthode.
@@ -363,3 +356,13 @@ Ensuite nous allons utiliser la **directive structurelle ngFor** pour chaque lig
 *NB : Attention, todos fait appel à la méthode défini dans votre composant `get todos()`*
 
 Vous pouvez dès à présent lancer votre serveur pour avoir un premier aperçu.
+
+# Fin du chapitre
+
+Félicitation, vous avez vu l'ensemble des fonctionnalités de bases de Angular2.
+
+Dans le prochain chapitre, nous aborderons le principe des routes dans une application Angular2, la récupération de données avec le protocole HTTP et les formulaires.
+
+En attendant, vous devez réussir [l'exercice lié à ce chapitre]() pour continuer l'aventure.
+
+Bon courage !
