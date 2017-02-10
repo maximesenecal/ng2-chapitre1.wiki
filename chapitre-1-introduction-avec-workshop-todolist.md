@@ -38,7 +38,10 @@ Angular nous permettra de développer plus rapidement et d'obtenir un code propr
 
 ## Quelles sont les différences avec Angular 1.5 ?
 
-Angular 1.5 était basé sur le scope, adieu le scope dans Angular2 et bienvenue aux composants.
+- Angular 1.5 était basé sur le scope, adieu le scope dans Angular 2 et bienvenue aux composants et aux directives.
+- Les injections de dépendances. Afin de maintenir le code et le principe DRY (Do not Repeat Yourself) l'injection de dépendance une vrai souplesse entre nos composant
+- EcmaScript 6 : bienvenue à la programmation orientée objets grâce au mots clé `class`, `extends`, `implements` et `super`
+
 
 ## Qu'est-ce que le Typescript ?
 
@@ -188,7 +191,7 @@ Déclarer ce composant dans la propriété **bootstrap** de notre décorateur **
 Nous devons importer notre modèle dans le composant :
 
 ```
-import { Todo } from './todo.ts';
+import { Todo } from '../todo';
 ```
 
 Nous allons créer une variable dans notre composant qui permettra de faire une liaison bi-directionnelle entre ce composant et la vue associée.
@@ -246,11 +249,15 @@ Nous allons à présent créé nos méthodes de services.
 N'oubliez pas de les typer comme le veut TypeScript.
 
 ```
-addTodo(todo: Todo): TodoService {  }
-```
+addTodo(todo: Todo): TodoService{ }
 
-```
-updateTodoById(id: number, values: Object = {} ): TodoService {  }
+deleteTodoById(id: number): TodoService { }
+
+updateTodoById(id: number, values: Object = {}): Todo {}
+
+getTodoById(id: number): Todo { }
+
+getTodos(): Todo[] { }
 ```
 
 Pour cette méthode `updateTodoById()`, nous souhaitons simuler une requète API de type [PATCH](http://stackoverflow.com/questions/24241893/rest-api-patch-or-put#answer-24241955) (remplacement partiel), et non PUT (remplacement complet).
@@ -280,15 +287,15 @@ Bien suivre l'avancement sur notre live.
 Pour pouvoir utiliser notre service, vous devez avant tout l'importer dans votre composant, puis l'injecter dans le provider de votre décorateur `@Componant` et enfin l'injecter dans le constructeur de votre composant cible.
 
 ```
-import { TodoDataService } from './todo-data.service';
+import { TodoService } from './todo.service';
 ```
 
 ```
-providers: [TodoDataService]
+providers: [TodoService]
 ```
 
 ```
-constructor(private todoDataService: TodoDataService) { }
+constructor(private todoService: TodoService) { }
 ```
 
 ## Utiliser les services dans les méthodes de notre composant
@@ -296,7 +303,7 @@ constructor(private todoDataService: TodoDataService) { }
 Nous allons à présent utiliser notre service dans notre constructeur de telle manière pour les méthodes correspondantes :
 
 ```
-this.todoDataService.addTodo(this.newTodo);
+this.todoService.addTodo(this.newTodo);
 ```
 
 *NB: Pensez bien à réinitialiser la variable `newTodo` après l'ajout de celui au tableau avec `addTodo()`, cela sera utile plus tard avec la liaison bi-directionnelle !*
