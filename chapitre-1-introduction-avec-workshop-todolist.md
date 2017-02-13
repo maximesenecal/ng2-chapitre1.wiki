@@ -12,7 +12,6 @@ Tout d'abord nous devons installer les prérequis
 sudo apt-get update
 sudo apt-get install git
 ```
-
 - Installer [NodeJS](https://nodejs.org/en/), la version LTS (**minimum version : 6**)
 *Si vous êtes sur Linux, vous pouvez faire les lignes suivantes*
 ```
@@ -22,9 +21,13 @@ sudo ln -s /usr/bin/nodejs /usr/local/bin/node
 sudo ln -s /usr/bin/npm /usr/local/bin/npm
 ```
 
-Pour vérifier si node est bien installé sur votre ordinateur vous pouvez taper
+Pour vérifier que la bonne version de node est installé sur votre ordinateur vous pouvez taper
 `node -v`
-
+Si vous avez une version inférieure à la version 6, vous devez [spécifier la nouvelle version](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions) avec `curl`
+```
+curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
 - Le gestionnaire de paquets NPM installé par défaut avec NodeJS
 Pour vérifier si npm est bien installé sur votre ordinateur vous pouvez taper
 `npm -v`
