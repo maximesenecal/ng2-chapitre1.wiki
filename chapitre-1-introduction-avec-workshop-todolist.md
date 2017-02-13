@@ -70,7 +70,7 @@ Il permet notamment l'ajout de types statiques, apporte une programmation orient
 
 Nous devons installer Angular CLI de manière global sur notre ordinateur pour pouvoir le réutiliser ensuite.
 ```
-npm install -g angular-cli
+sudo npm install -g angular-cli
 ```
 
 *Si vous êtes sous Ubuntu, n'hésitez pas à utiliser la commande `sudo` si vous obtenez des erreurs de permissions*
