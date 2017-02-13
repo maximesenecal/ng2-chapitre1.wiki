@@ -21,7 +21,7 @@ sudo apt-get install nodejs npm
 sudo ln -s /usr/bin/nodejs /usr/local/bin/node
 sudo ln -s /usr/bin/npm /usr/local/bin/npm
 ```
-Pour vérifier que la bonne version de node est installé sur votre ordinateur vous pouvez taper
+Pour vérifier que la bonne version de node est installée sur votre ordinateur vous pouvez taper
 `node -v`. Si vous avez une version inférieure à la version 6, vous devez [spécifier la nouvelle version](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions) avec `curl`
 ```
 curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
@@ -70,14 +70,14 @@ Il permet notamment l'ajout de types statiques, apporte une programmation orient
 
 **Angular CLI** (Command Line Interface), permet de lancer le serveur et de générer automatiquement un squelette d'application.
 
-Nous devons installer Angular CLI de manière global sur notre ordinateur pour pouvoir le réutiliser ensuite.
+Nous devons installer Angular CLI de manière globale sur notre ordinateur pour pouvoir le réutiliser ensuite.
 ```
 sudo npm install -g angular-cli
 ```
 
 *Si vous êtes sous Ubuntu, n'hésitez pas à utiliser la commande `sudo` si vous obtenez des erreurs de permissions*
 
-On utilise donc notre nouvel commande ng pour créer notre projet qui va créer un dossier spécifique.
+On utilise donc notre nouvelle commande ng pour créer notre projet qui va créer un dossier spécifique.
 
 ```
 ng new workshop-todo
@@ -95,11 +95,11 @@ Vous pouvez effectuer un test et voir si votre application squelette fonctionne 
 ng serve
 ```
 
-Félicitation, vous avez réussi la première étape, vous pouvez être fier de vous.
+Félicitations, vous avez réussi la première étape, vous pouvez être fiers de vous.
 
 # Architecture de l'Application
 
-Maintenant que tout est en ordre, on va découvrir ensemble l'architecture de notre dossier et éclarcir tout ça.
+Maintenant que tout est en ordre, on va découvrir ensemble l'architecture de notre dossier et éclaircir tout ça.
 
 - **e2e** : "end to end" dossier de tests
 - **node_modules** : dossier qui contient toutes les librairies utilisées par votre application Angular2 (souvent installées via npm)
@@ -114,7 +114,7 @@ Maintenant que tout est en ordre, on va découvrir ensemble l'architecture de no
 
 ## Créer notre premier modèle
 
-On va créé notre modèle Todo afin de définir ses attributs
+On va créer notre modèle Todo afin de définir ses attributs
 
 Avant tout commande avec **angular-cli**, nous vous conseillons d'arrêter votre serveur avec la commande `Cmd+C`
 ```
@@ -136,7 +136,7 @@ export class Todo {
 }
 ```
 
-Vous pouvez voir que les attributs sont typés (TypeScript oblige). Par défaut nous avons définit `complete` à `false`.
+Vous pouvez voir que les attributs sont typés (TypeScript oblige). Par défaut nous avons défini `complete` à `false`.
 
 Nous devons importer ensuite notre modèle dans un nouveau composant.
 
@@ -165,7 +165,7 @@ Il s'agit de la vue liée au composant `app.component.ts`. Elle assigne l'attrib
 {{title}}
 ```
 
-N'hésitez pas à modifier l'attribut `title` de votre composant, vous verrez que **si vous serveur est lancée**, toute modification en direct sera visible grâce au système de **live reload** de **angular-cli** !
+N'hésitez pas à modifier l'attribut `title` de votre composant, vous verrez que **si votre serveur est lancé**, toute modification en direct sera visible grâce au système de **live reload** de **angular-cli** !
 
 Dès à présent, vous pouvez arrêter votre serveur avec la commande `Cmd+C`
 
@@ -177,7 +177,7 @@ Nous allons créer notre composant avec Angular CLI
 ng generate component todo
 ```
 
-ou alors `ng g c todo` si vous êtes un fénéant.
+ou alors `ng g c todo` si vous êtes un fainéant.
 
 Cette ligne de commande vous permet de générer 4 fichiers et de mettre à jour le module principal :
 ```
@@ -331,7 +331,7 @@ L'objectif est d'afficher une liste de notre tableau de **todos** puis, de pouvo
 
 Nous allons donc mettre en place une **gestion des événements** avec l'utilisateur.
 
-Nous allons créé un champ de saisie `input` et y intégrer une **liaison bi-directionnelle** pour modifier une donnée instantanément sur notre template.
+Nous allons créer un champ de saisie `input` et y intégrer une **liaison bi-directionnelle** pour modifier une donnée instantanément sur notre template.
 
 ```
 <input placeholder="Que voulez-vous faire prochainement ?">
@@ -382,7 +382,7 @@ Vous pouvez dès à présent lancer votre serveur pour avoir un premier aperçu.
 
 # Fin du chapitre
 
-Félicitation, vous avez vu l'ensemble des fonctionnalités de bases de Angular2.
+Félicitations, vous avez vu l'ensemble des fonctionnalités de bases de Angular2.
 
 Dans le prochain chapitre, nous aborderons le principe des routes dans une application Angular2, la récupération de données avec le protocole HTTP et les formulaires.
 
