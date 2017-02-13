@@ -278,7 +278,7 @@ getTodos(): Todo[] { }
 
 Pour cette méthode `updateTodoById()`, nous souhaitons simuler une requète API de type [PATCH](http://stackoverflow.com/questions/24241893/rest-api-patch-or-put#answer-24241955) (remplacement partiel), et non PUT (remplacement complet).
 
-Dans cette fonction nous nous donc allons utiliser la méthode [Object.assign()](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/assign) qui permet de copier les valeurs correspondantes d'un objet sur un autre objet cible.
+Dans cette fonction nous allons donc utiliser la méthode [Object.assign()](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/assign) qui permet de copier les valeurs correspondantes d'un objet sur un autre objet cible.
 
 Exemple :
 ```
