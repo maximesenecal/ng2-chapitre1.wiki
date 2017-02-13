@@ -8,6 +8,12 @@ Tout d'abord nous devons installer les prérequis
 
 - Installer [NodeJS](https://nodejs.org/en/), la version LTS (dernière version : 6.9.4)
 
+*Si vous êtes sur Ubuntu, vous pouvez faire les lignes suivantes*
+```
+sudo apt-get update
+sudo apt-get install nodejs npm
+```
+
 Pour vérifier si node est bien installé sur votre ordinateur vous pouvez taper
 `node -v`
 
