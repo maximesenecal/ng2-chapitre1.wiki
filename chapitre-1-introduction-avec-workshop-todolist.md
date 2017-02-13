@@ -370,6 +370,6 @@ Félicitation, vous avez vu l'ensemble des fonctionnalités de bases de Angular2
 
 Dans le prochain chapitre, nous aborderons le principe des routes dans une application Angular2, la récupération de données avec le protocole HTTP et les formulaires.
 
-En attendant, vous devez réussir [l'exercice lié à ce chapitre]() pour continuer l'aventure.
+Maintenant, vous devez réussir le challenge lié à ce workshop pour continuer l'aventure en suivant les consignes du challenge sur [cette page](http://vps351058.ovh.net/livecoding/ng2-chapitre1).
 
 Bon courage !
