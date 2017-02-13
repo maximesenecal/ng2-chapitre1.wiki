@@ -6,9 +6,16 @@ Aujourd'hui débute notre premier projet Angular2. Nous allons développer une a
 
 Tout d'abord nous devons installer les prérequis
 
+- Installer [Git]() pour effectuer les opérations de versionning
+*Si vous êtes sous Linux, vous pouvez faire les lignes suivantes*
+```
+sudo apt-get update
+sudo apt-get install git
+```
+
 - Installer [NodeJS](https://nodejs.org/en/), la version LTS (dernière version : 6.9.4)
 
-*Si vous êtes sur Ubuntu, vous pouvez faire les lignes suivantes*
+*Si vous êtes sur Linux, vous pouvez faire les lignes suivantes*
 ```
 sudo apt-get update
 sudo apt-get install nodejs npm
