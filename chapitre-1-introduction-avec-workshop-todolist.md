@@ -94,7 +94,7 @@ Vous pouvez effectuer un test et voir si votre application squelette fonctionne 
 ```
 ng serve
 ```
-
+Vous pouvez ensuite aller à l'adresse [http://localhost:4200](http://localhost:4200) afin de vérifier le bon lancement du serveur.
 Félicitations, vous avez réussi la première étape, vous pouvez être fiers de vous.
 
 # Architecture de l'Application
