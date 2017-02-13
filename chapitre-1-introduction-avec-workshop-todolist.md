@@ -14,11 +14,12 @@ sudo apt-get install git
 ```
 
 - Installer [NodeJS](https://nodejs.org/en/), la version LTS (dernière version : 6.9.4)
-
 *Si vous êtes sur Linux, vous pouvez faire les lignes suivantes*
 ```
 sudo apt-get update
 sudo apt-get install nodejs npm
+sudo ln -s /usr/bin/nodejs /usr/local/bin/node
+sudo ln -s /usr/bin/npm /usr/local/bin/npm
 ```
 
 Pour vérifier si node est bien installé sur votre ordinateur vous pouvez taper
