@@ -13,7 +13,7 @@ sudo apt-get update
 sudo apt-get install git
 ```
 
-- Installer [NodeJS](https://nodejs.org/en/), la version LTS (dernière version : 6.9.4)
+- Installer [NodeJS](https://nodejs.org/en/), la version LTS (**minimum version : 6**)
 *Si vous êtes sur Linux, vous pouvez faire les lignes suivantes*
 ```
 sudo apt-get update
