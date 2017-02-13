@@ -6,7 +6,7 @@ Aujourd'hui débute notre premier projet Angular2. Nous allons développer une a
 
 Tout d'abord nous devons installer les prérequis
 
-- Installer NodeJS, la version LTS (dernière version : 6.9.4)
+- Installer [NodeJS](https://nodejs.org/en/), la version LTS (dernière version : 6.9.4)
 
 Pour vérifier si node est bien installé sur votre ordinateur vous pouvez taper
 `node -v`
