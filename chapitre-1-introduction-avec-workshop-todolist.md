@@ -217,7 +217,7 @@ newTodo: Todo = new Todo();
 Nous utiliserons cette variable en paramètre pour certaines méthodes telle que `addTodo()`.
 
 Nous allons maintenant créer une première fonction de type CRUD pour ajouter un nouveau **todo** ainsi qu'une fonction pour récupérer l'ensemble de nos **todos**.
-- addTodo(this.newTodo)
+- addTodo()
 - getTodos()
 
 Une fois ces fonctions définies, nous allons **appeler le service correspondant** pour chaque méthode.
